@@ -1,0 +1,105 @@
+@host = http://localhost:5135
+
+### Listar as séries (com os episódios: relacionamento 1:N)
+GET {{host}}/api/Series
+
+### Buscar uma série
+GET {{host}}/api/Series/1
+
+### Cadastrar uma série
+POST {{host}}/api/Series
+Content-Type: application/json
+
+{
+  "titulo": "Dark",
+  "genero": "Suspense",
+  "plataforma": "Netflix",
+  "anoLancamento": 2017,
+  "assistida": false
+}
+
+### Atualizar uma série
+PUT {{host}}/api/Series/2
+Content-Type: application/json
+
+{
+  "titulo": "The Last of Us",
+  "genero": "Drama",
+  "plataforma": "HBO Max",
+  "anoLancamento": 2023,
+  "assistida": true,
+  "nota": 9.5
+}
+
+### Listar todos os episódios
+GET {{host}}/api/Episodios
+
+### Cadastrar um episódio na série 1
+POST {{host}}/api/Episodios
+Content-Type: application/json
+
+{
+  "titulo": "Chapter Three: Holly, Jolly",
+  "temporada": 1,
+  "numero": 3,
+  "duracaoMinutos": 52,
+  "serieId": 1
+}
+
+### Atualizar um episódio
+PUT {{host}}/api/Episodios/2
+Content-Type: application/json
+
+{
+  "titulo": "Chapter Two: The Weirdo on Maple Street",
+  "temporada": 1,
+  "numero": 2,
+  "duracaoMinutos": 55,
+  "serieId": 1
+}
+
+### Remover um episódio
+DELETE {{host}}/api/Episodios/4
+
+### Remover uma série: os episódios dela vão junto (Cascade)
+DELETE {{host}}/api/Series/3
+
+### Validação: título vazio -> 400
+POST {{host}}/api/Series
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "anoLancamento": 2020
+}
+
+### Regra: nota em série não assistida -> 400
+POST {{host}}/api/Series
+Content-Type: application/json
+
+{
+  "titulo": "Severance",
+  "genero": "Suspense",
+  "plataforma": "Apple TV",
+  "anoLancamento": 2022,
+  "assistida": false,
+  "nota": 10
+}
+
+### Regra: episódio de uma série que não existe -> 400
+POST {{host}}/api/Episodios
+Content-Type: application/json
+
+{
+  "titulo": "Piloto",
+  "temporada": 1,
+  "numero": 1,
+  "duracaoMinutos": 50,
+  "serieId": 999
+}
+
+### Pesquisa: espera assíncrona (devolve a thread)
+GET {{host}}/api/Assincrono/aguardando
+
+### Pesquisa: espera bloqueante (prende a thread)
+GET {{host}}/api/Assincrono/bloqueando
